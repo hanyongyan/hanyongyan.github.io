@@ -1,6 +1,8 @@
 // Adapted from joyehuang/blog for YongYan's static GitHub Pages site.
 import type { Config, IntegrationUserConfig, ThemeUserConfig } from 'astro-pure/types'
 
+export const githubProfile = 'https://github.com/hanyongyan'
+
 export const theme: ThemeUserConfig = {
   // === Basic configuration ===
   /** Title for your website. Will be used in metadata and as browser tab title. */

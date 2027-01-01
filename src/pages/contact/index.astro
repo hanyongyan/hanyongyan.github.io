@@ -1,0 +1,23 @@
+---
+import { Button, Icon, Label } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import Section from '@/components/home/Section.astro'
+import { githubProfile } from '@/site-config'
+
+const newIssue = githubProfile + '/hanyongyan.github.io/issues/new'
+---
+<PageLayout meta={{ title: '联系我', description: '通过 GitHub 与 YongYan 交流。' }}>
+  <Button title='Back' href='/' style='back' />
+  <main class='animate mx-auto mt-10 flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+    <h1 class='text-3xl font-medium'>联系我</h1>
+    <Section title='GitHub'>
+      <Label as='a' title='@hanyongyan' href={githubProfile} target='_blank'
+        rel='noopener noreferrer' class='w-fit'>
+        <Icon name='github' class='size-5' slot='icon' />
+      </Label>
+      <p>欢迎和我交流 Agent 产物验证、AI Infra，或分享你对博客的建议。</p>
+      <p class='text-sm text-muted-foreground'>GitHub Issues 中的留言公开可见，请勿填写私人信息。</p>
+      <Button title='在 GitHub 上公开留言' href={newIssue} style='ahead' class='w-fit' />
+    </Section>
+  </main>
+</PageLayout>

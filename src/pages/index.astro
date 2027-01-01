@@ -7,7 +7,7 @@ import PageLayout from '@/layouts/BaseLayout.astro'
 import Terminal from '@/components/terminal/Terminal.astro'
 import Section from '@/components/home/Section.astro'
 import ProjectList from '@/components/home/ProjectList.astro'
-import config from '@/site-config'
+import config, { githubProfile } from '@/site-config'
 import {getCollection} from 'astro:content'
 const posts=sortMDByDate(await getBlogCollection())
 const projects=await getCollection('projects',({data})=>!data.draft)
@@ -19,10 +19,15 @@ const projects=await getCollection('projects',({data})=>!data.draft)
       <div class='flex flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-bold'>{config.author}</h1>
         <p class='text-center text-sm text-muted-foreground'>北京邮电大学 · 计算机科学与技术硕士在读<span class="hidden sm:inline"> · </span><br class="sm:hidden"/>Agent Verification · AI Infra</p>
-        <Label title='北京，中国'><Icon name='location' class='size-5' slot='icon'/></Label>
+        <div class='flex flex-wrap items-center justify-center gap-x-7 gap-y-3'>
+          <Label title='北京，中国'><Icon name='location' class='size-5' slot='icon'/></Label>
+          <Label title='GitHub' as='a' href={githubProfile} target='_blank' rel='noopener noreferrer'>
+            <Icon name='github' class='size-5' slot='icon'/>
+          </Label>
+        </div>
       </div>
-      <a href='/blog/' class='flex items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'>
-        <span class='size-2 rounded-full bg-primary'></span>阅读博客
+      <a href='/contact/' class='flex items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'>
+        <span class='size-2 rounded-full bg-primary'></span>联系我
       </a>
     </section>
     <div id='content' class='animate relative z-0 flex w-full min-w-0 max-w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
