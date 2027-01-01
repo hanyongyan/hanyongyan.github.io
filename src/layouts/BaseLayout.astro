@@ -3,7 +3,7 @@
 import { getLangFromUrl } from '@/i18n/ui'
 import { Footer } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
-import Terminal from '@/components/Terminal.astro'
+import DevModeHost from '@/components/terminal/DevModeHost'
 import Header from '@/components/Header.astro'
 import ThemeProvider from '@/components/ThemeProvider.astro'
 import config from '@/site-config'
@@ -61,7 +61,7 @@ const htmlLang = lang === 'en' ? 'en' : config.locale.lang
       <slot />
       {chrome && <Footer />}
     </div>
-    <Terminal/>
+    <DevModeHost client:only='react' />
     {/* Set highlight color */}
     <style define:vars={{ highlightColor }}>
       :global(.highlight) {

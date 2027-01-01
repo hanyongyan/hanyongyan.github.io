@@ -4,6 +4,7 @@ import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import { Button,Icon,Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import Terminal from '@/components/terminal/Terminal.astro'
 import Section from '@/components/home/Section.astro'
 import ProjectList from '@/components/home/ProjectList.astro'
 import config from '@/site-config'
@@ -34,12 +35,13 @@ const projects=await getCollection('projects',({data})=>!data.draft)
         <ProjectList limit={3}/>
         <Button title='More projects' class='w-fit self-end' href='/projects/' style='ahead'/>
       </Section>}
-      <Section title='Blog'>
+      <div class='-mt-2'><Terminal /></div>
+      {posts.length > 0 && <Section title='Blog'>
         <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
           {posts.slice(0,7).map(post=><PostPreview {post}/>)}
         </ul>
         <Button title='More blogs' class='w-fit self-end' href='/blog/' style='ahead'/>
-      </Section>
+      </Section>}
       <Section title='Education'>
         <div class='rounded-2xl border bg-muted p-5'>
           <h3 class='text-lg font-medium'>北京邮电大学</h3>

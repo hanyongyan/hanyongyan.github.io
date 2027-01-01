@@ -55,7 +55,7 @@ const paginationProps = {
     </div>
     {
       page.data.length === 0 ? (
-        <p>No posts yet.</p>
+        <p class='text-muted-foreground'>暂无文章。</p>
       ) : (
         <div class='grid gap-y-16 sm:grid-cols-[3fr_1fr] sm:gap-x-8'>
           <section aria-label='Blog posts list' class='animate' id='content'>

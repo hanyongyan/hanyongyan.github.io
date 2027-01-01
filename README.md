@@ -30,6 +30,14 @@ tags: [Agent, AI Infra]
 - 复制 [项目模板](src/content/projects/example.md) 到 `src/content/projects/项目名称.md`，更新标题、日期、摘要和正文，把 `draft` 改成 `false`。发布后首页自动显示最近三个项目，项目列表和全文搜索会收录全部公开项目。
 - [首页](src/pages/index.astro)、[关于](src/pages/about/index.astro)、[站点配置](src/site.config.ts)、[头像](public/avatar.jpg) 可单独修改。
 
+## 交互终端
+
+点击首页命令栏即可展开。右上角 `$_` 按钮或键盘上的反引号可打开全屏模式。输入 `help` 查看命令，使用 Tab 补全路径、上下键浏览历史，按 Esc 或输入 `exit` 退出。
+
+- `whoami` 显示个人简介。可在 [content.ts](src/components/terminal/fs/content.ts) 修改简介和主机名。
+- `ls /blog` 和 `ls /projects` 列出已发布内容。目录为空时显示 `(empty)`。
+- `open /blog` 打开博客列表。发布文章后，可在全屏模式输入 `cat /blog/my-first-post.md` 阅读文章，或用 `search 关键词` 搜索。
+
 ## 本地开发
 
 使用 Node.js 22 和 Bun 1.3.14，依次运行 `bun install --frozen-lockfile`、`bun run dev`。发布前可运行 `bun run check`、`bun test src/`、`bun run build` 和 `bun run preview`。

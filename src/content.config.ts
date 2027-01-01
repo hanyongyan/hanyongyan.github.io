@@ -1,6 +1,23 @@
 // Adapted from joyehuang/blog for YongYan's static GitHub Pages site.
 import { defineCollection, z, type SchemaContext } from 'astro:content'
-import { glob } from 'astro/loaders'
+import { glob, type Loader } from 'astro/loaders'
+import { existsSync } from 'node:fs'
+
+// Astro 5.8's glob loader returns early when the last post disappears.
+// Prune deleted files first so a cached build cannot republish them.
+function publishedFiles(loader: Loader): Loader {
+  return {
+    ...loader,
+    async load(context) {
+      for (const [id, entry] of context.store.entries()) {
+        if (entry.filePath && !existsSync(new URL(entry.filePath, context.config.root))) {
+          context.store.delete(id)
+        }
+      }
+      await loader.load(context)
+    }
+  }
+}
 
 function removeDupsAndLowerCase(array: string[]) {
   if (!array.length) return array
@@ -50,13 +67,13 @@ const blogSchema = ({ image }: SchemaContext) =>
   })
 
 const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: ['**/*.{md,mdx}', '!**/*.en.{md,mdx}'] }),
+  loader: publishedFiles(glob({ base: './src/content/blog', pattern: ['**/*.{md,mdx}', '!**/*.en.{md,mdx}'] })),
   schema: blogSchema
 })
 
 
 const projects = defineCollection({
-  loader: glob({base:'./src/content/projects', pattern:'**/*.md'}),
+  loader: publishedFiles(glob({base:'./src/content/projects', pattern:'**/*.md'})),
   schema: blogSchema
 })
 export const collections = { blog, projects }

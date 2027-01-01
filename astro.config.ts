@@ -1,6 +1,7 @@
 // Adapted from joyehuang/blog for YongYan's static GitHub Pages site.
 import type { AstroIntegration } from 'astro'
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import react from '@astrojs/react'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
@@ -38,7 +39,7 @@ const bilingualReadingTime = (): AstroIntegration => ({
 export default defineConfig({
   site: 'https://hanyongyan.github.io',
   output: 'static',
-  integrations: [AstroPureIntegration(config), bilingualReadingTime()],
+  integrations: [AstroPureIntegration(config), bilingualReadingTime(), react()],
   prefetch: true,
   // Markdown Options
   markdown: {

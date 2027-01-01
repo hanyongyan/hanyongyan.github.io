@@ -167,7 +167,7 @@ const searchHref = localizedPath('/search', lang)
       })
 
       this.querySelector('#toggleDevMode')?.addEventListener('click', () => {
-        window.dispatchEvent(new CustomEvent('toggle-terminal'))
+        window.dispatchEvent(new CustomEvent('yongyan:toggle-dev'))
       })
 
       this.toggleMenuBtn = this.querySelector('#toggleMenu')

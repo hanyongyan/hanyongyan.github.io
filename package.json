@@ -27,7 +27,12 @@
     "remark-math": "^6.0.0",
     "remark-mdx": "^3.1.0",
     "sharp": "^0.34.2",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "@astrojs/react": "^5.0.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.28.0",

@@ -123,7 +123,8 @@ const popular = [...tagCounts]
   <button type='button' class='ss-pill ss-more' data-more hidden>{copy.more}</button>
 
   <div class='ss-idle' data-idle>
-    <section>
+      {docs.length === 0 && <p class='text-sm text-muted-foreground'>暂时没有可搜索的文章或项目。</p>}
+    <section hidden={!popular.length}>
       <h2 class='ss-heading'>{copy.popular}</h2>
       <div class='ss-topics'>
         {
@@ -135,7 +136,7 @@ const popular = [...tagCounts]
         }
       </div>
     </section>
-    <section>
+    <section hidden={!recent.length}>
       <h2 class='ss-heading'>{copy.recent}</h2>
       <ol class='ss-list'>
         {
