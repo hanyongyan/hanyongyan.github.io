@@ -1,0 +1,27 @@
+---
+// Adapted from joyehuang/blog for YongYan's static GitHub Pages site.
+import { Button } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import SiteSearch from '@/components/search/SiteSearch.astro'
+
+export const prerender = true
+
+const meta = {
+  description: '搜索 YongYan 的文章和项目',
+  noindex: true,
+  title: 'Search'
+}
+---
+
+<PageLayout {meta}>
+  <Button title='Back' href='/blog' style='back' />
+  <main class='mt-6 lg:mt-10'>
+    <div id='content-header' class='animate'>
+      <h1 class='mb-6 text-3xl font-medium'>Search</h1>
+    </div>
+
+    <div id='content' class='animate'>
+      <SiteSearch lang='zh' />
+    </div>
+  </main>
+</PageLayout>

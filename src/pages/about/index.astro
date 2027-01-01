@@ -1,0 +1,22 @@
+---
+// Adapted from joyehuang/blog for YongYan's static GitHub Pages site.
+import PageLayout from '@/layouts/BaseLayout.astro'
+import Section from '@/components/home/Section.astro'
+import {Button} from 'astro-pure/user'
+---
+<PageLayout meta={{title:'About'}}>
+  <Button title='Back' href='/' style='back'/>
+  <main class='animate mx-auto mt-10 flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+    <h1 class='text-3xl font-medium'>About</h1>
+    <Section title='YongYan'>
+      <p>我在北京邮电大学读计算机科学与技术硕士。平时读论文、写代码，也会把一些还没想明白的问题记在博客里。</p>
+    </Section>
+    <Section title='Research'>
+      <h2 class='text-lg font-semibold'>Agent Verification</h2>
+      <p>当 Agent 交付一段代码或一个网页时，怎样判断它是否满足了用户的真实需求？我关注能重复执行的检查，以及验证结果如何帮助人决定接受、修改或重新生成。</p>
+      <h2 class='mt-3 text-lg font-semibold'>AI Infra</h2>
+      <p>我对模型推理过程中的延迟和资源开销感兴趣，尤其想知道用户感受到的等待时间都花在了哪些环节。</p>
+      <Button title='阅读博客' href='/blog/' style='ahead' class='w-fit self-end'/>
+    </Section>
+  </main>
+</PageLayout>

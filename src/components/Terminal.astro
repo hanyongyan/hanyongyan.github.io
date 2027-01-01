@@ -1,0 +1,47 @@
+---
+import {getBlogCollection,sortMDByDate} from 'astro-pure/server'
+const posts=sortMDByDate(await getBlogCollection()).map(post=>({id:post.id,title:post.data.title}))
+---
+<dialog id='shell' data-posts={JSON.stringify(posts)} class='fixed m-auto w-[min(90vw,36rem)] rounded-xl border bg-background p-5 font-mono text-sm text-foreground shadow-xl'>
+  <div class='mb-4 flex justify-between'><strong>YongYan ~</strong><button aria-label='关闭终端' class='px-2'>×</button></div>
+  <div class='max-h-[50vh] overflow-auto'>
+    <pre class='whitespace-pre-wrap break-words' role='log'>输入 help 查看命令，按 Esc 退出。</pre>
+    <form class='mt-2 flex items-center gap-2'>
+      <label for='command' class='text-primary'>yongyan ~ $</label>
+      <input id='command' class='min-w-0 flex-1 bg-transparent outline-none' autocomplete='off' autocapitalize='off' spellcheck='false' maxlength='100'/>
+    </form>
+  </div>
+</dialog>
+<style>dialog::backdrop{background:#0005;backdrop-filter:blur(4px)}</style>
+<script>
+ const shell=document.querySelector<HTMLDialogElement>('#shell')!
+ const cmd=shell.querySelector('input')!
+ const log=shell.querySelector('pre')!
+ const posts=JSON.parse(shell.dataset.posts!) as {id:string,title:string}[]
+ const toggle=()=>{if(shell.open)shell.close();else{shell.showModal();cmd.focus()}}
+ shell.querySelector('button')!.onclick=toggle
+ window.addEventListener('toggle-terminal', toggle)
+ document.addEventListener('keydown',e=>{
+   if(e.key==='\x60' && (shell.open || !(e.target instanceof HTMLInputElement))){
+     e.preventDefault()
+     toggle()
+   }
+ })
+ shell.querySelector('form')!.onsubmit=e=>{
+   e.preventDefault()
+   const value=cmd.value.trim()
+   cmd.value=''
+   const key=value.toLowerCase().replace(/^cd +/,'').replace(/^\//,'').replace(/\/$/,'')
+   if(!value)return
+   log.textContent+='\n$ '+value+'\n'
+   if(['about','projects','blog','search','tags','archives'].includes(key)) location.assign('/'+key+'/')
+   else if(key==='help')log.textContent+='ls   列出页面\nls /blog   查看文章\nopen 1   阅读第一篇文章\nblog / projects / about / search   跳转页面\nclear   清空终端\nexit   退出'
+   else if(key==='ls')log.textContent+='blog  projects  about  search  archives  tags'
+   else if(key==='ls /blog'||key==='ls blog')log.textContent+=posts.map((p,i)=>(i+1)+'  '+p.title).join('\n')
+   else if(/^open \d+$/.test(key) && posts[Number(key.slice(5))-1])location.assign('/blog/'+posts[Number(key.slice(5))-1].id+'/')
+   else if(key==='clear')log.textContent=''
+   else if(key==='exit')shell.close()
+   else log.textContent+='输入 help 查看命令。'
+   cmd.scrollIntoView({block:'nearest'})
+ }
+</script>

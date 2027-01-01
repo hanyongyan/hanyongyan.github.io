@@ -1,0 +1,51 @@
+---
+// Adapted from joyehuang/blog for YongYan's static GitHub Pages site.
+import { PostPreview } from 'astro-pure/components/pages'
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { Button,Icon,Label } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import Section from '@/components/home/Section.astro'
+import ProjectList from '@/components/home/ProjectList.astro'
+import config from '@/site-config'
+import {getCollection} from 'astro:content'
+const posts=sortMDByDate(await getBlogCollection())
+const projects=await getCollection('projects',({data})=>!data.draft)
+---
+<PageLayout meta={{title:'Home'}} highlightColor='#659EB9'>
+  <main class='flex w-full flex-col items-center'>
+    <section class='animate mb-10 flex flex-col items-center gap-y-7 relative z-10' id='content-header'>
+      <img src='/avatar.jpg' alt='YongYan' class='h-28 w-auto rounded-full border p-1' width='112' height='112' fetchpriority='high'/>
+      <div class='flex flex-col items-center gap-y-4'>
+        <h1 class='text-3xl font-bold'>{config.author}</h1>
+        <p class='text-center text-sm text-muted-foreground'>北京邮电大学 · 计算机科学与技术硕士在读<span class="hidden sm:inline"> · </span><br class="sm:hidden"/>Agent Verification · AI Infra</p>
+        <Label title='北京，中国'><Icon name='location' class='size-5' slot='icon'/></Label>
+      </div>
+      <a href='/blog/' class='flex items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'>
+        <span class='size-2 rounded-full bg-primary'></span>阅读博客
+      </a>
+    </section>
+    <div id='content' class='animate relative z-0 flex w-full min-w-0 max-w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      <Section title='About'>
+        <p>Hi，我是 YongYan，目前在北邮读研，关注 Agent 产物验证和 AI Infra。</p>
+        <p>最近在研究如何验收 Agent 生成的网页。页面看起来符合要求，实际用起来呢？我在这里记录读论文和做实验时遇到的问题。</p>
+        <Button title='More about me' class='w-fit self-end' href='/about/' style='ahead'/>
+      </Section>
+      {projects.length>0 && <Section title='Projects'>
+        <ProjectList limit={3}/>
+        <Button title='More projects' class='w-fit self-end' href='/projects/' style='ahead'/>
+      </Section>}
+      <Section title='Blog'>
+        <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+          {posts.slice(0,7).map(post=><PostPreview {post}/>)}
+        </ul>
+        <Button title='More blogs' class='w-fit self-end' href='/blog/' style='ahead'/>
+      </Section>
+      <Section title='Education'>
+        <div class='rounded-2xl border bg-muted p-5'>
+          <h3 class='text-lg font-medium'>北京邮电大学</h3>
+          <p class='mt-1 text-muted-foreground'>计算机科学与技术 · 硕士在读</p>
+        </div>
+      </Section>
+    </div>
+  </main>
+</PageLayout>

@@ -1,0 +1,19 @@
+---
+import {getCollection,render,type CollectionEntry} from 'astro:content'
+import PageLayout from '@/layouts/ContentLayout.astro'
+import TableOfContents from '@/components/navigation/TableOfContents.astro'
+import 'katex/dist/katex.min.css'
+export async function getStaticPaths(){
+  const projects=await getCollection('projects',({data})=>!data.draft)
+  return projects.map(project=>({params:{id:project.id},props:{project}}))
+}
+interface Props {project:CollectionEntry<'projects'>}
+const {project}=Astro.props
+const {title,description}=project.data
+const {Content,headings}=await render(project)
+---
+<PageLayout meta={{title,description}} back='/projects/'>
+  <h1 slot='header' class='text-3xl font-semibold'>{title}</h1>
+  {headings.length>0 && <TableOfContents {headings} slot='sidebar'/>}
+  <Content/>
+</PageLayout>
